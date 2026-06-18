@@ -1,0 +1,31 @@
+name: Add a paper
+description: Suggest a paper, benchmark, dataset, or training resource.
+title: "Add: "
+labels: ["paper"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: Paper or resource title.
+    validations:
+      required: true
+  - type: input
+    id: paper
+    attributes:
+      label: Primary link
+      description: arXiv, ACL Anthology, OpenReview, PMLR, project page, or similar.
+    validations:
+      required: true
+  - type: input
+    id: artifacts
+    attributes:
+      label: Code / dataset / model links
+      description: Official artifact links, if available.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Main idea / what they did
+      description: One or two concrete sentences.
+    validations:
+      required: true
