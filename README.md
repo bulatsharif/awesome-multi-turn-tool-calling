@@ -2,46 +2,11 @@
 
 Curated research on training multi-turn function-calling and tool-using LLM agents.
 
+Training-focused only: no pure evaluation benchmarks, leaderboards, or prompting-only agent papers.
+
 Last updated: 2026-06-19.
 
-## Scope
-
-This repository tracks papers and resources that are useful if you want to train a multi-turn, tool-calling agentic model.
-
-Included:
-
-- Reinforcement learning, DPO, SFT, distillation, and hybrid post-training methods for tool-using agents.
-- Multi-turn tool-use data generation, filtering, and dataset evolution.
-- Training environments and rollout infrastructure built for agent RL.
-- Datasets intended for training or fine-tuning tool-calling agents.
-
-Out of scope for the main table:
-
-- Pure evaluation benchmarks and leaderboards.
-- Safety benchmark papers without a training method.
-- Prompting-only agent papers without model training.
-- Agent frameworks that do not contribute data, environments, or training algorithms.
-
-Availability labels are intentionally practical:
-
-- `Code`: runnable source, training scripts, or framework code is available.
-- `Dataset`: public trajectories, prompts, tasks, or training data are available.
-- `Model`: trained model weights or adapters are available.
-- `Project`: official project page exists, but the release may be partial.
-- `Not found`: no public artifact was found during this pass.
-
-## Search Coverage
-
-Latest refresh: 2026-06-19.
-
-Sources checked in this pass:
-
-- arXiv keyword/API search for multi-turn tool use, function calling, tool-calling agents, and agentic RL.
-- Hugging Face Papers search for tool-use agents, function calling, agentic reinforcement learning, and multi-turn tool calling.
-- ICLR 2026 OpenReview accepted papers.
-- ICML 2026 arXiv comments, conference download pages, author pages, and project pages.
-
-## Main Table
+## Papers
 
 | Date | Work | Main idea / what they did | Code / dataset / model |
 | --- | --- | --- | --- |
@@ -134,6 +99,22 @@ Sources checked in this pass:
 | 2023-06 | [ToolAlpaca: Generalized Tool Learning for Language Models with 3000 Simulated Cases](https://arxiv.org/abs/2306.05301) | Uses self-instruct-style synthesis to create diverse simulated tool-use training cases for generalized tool learning. | Code/data: [tangqiaoyu/ToolAlpaca](https://github.com/tangqiaoyu/ToolAlpaca). |
 | 2023-05 | [Gorilla: Large Language Model Connected with Massive APIs](https://arxiv.org/abs/2305.15334) | Trains API-call models over large API corpora and established an early large-scale recipe for function-calling model training. | Code/data: [ShishirPatil/gorilla](https://github.com/ShishirPatil/gorilla). |
 | 2023-02 | [Toolformer: Language Models Can Teach Themselves to Use Tools](https://arxiv.org/abs/2302.04761) | Shows self-supervised API-call annotation and filtering so language models learn when and how to invoke tools from their own generated candidates. | Official code/data not found. |
+
+## Notes
+
+Scope: papers and resources useful for training multi-turn tool-calling agents, including RL, DPO, SFT, distillation, synthetic data generation, rollout infrastructure, and training datasets.
+
+Out of scope: pure evaluation benchmarks, leaderboards, safety-only benchmarks, prompting-only agent papers, and agent frameworks without training data, environments, or algorithms.
+
+Availability labels:
+
+- `Code`: runnable source, training scripts, or framework code is available.
+- `Dataset`: public trajectories, prompts, tasks, or training data are available.
+- `Model`: trained model weights or adapters are available.
+- `Project`: official project page exists, but the release may be partial.
+- `Not found`: no public artifact was found during this pass.
+
+Search coverage for the 2026-06-19 refresh: arXiv keyword/API search, Hugging Face Papers, ICLR 2026 OpenReview accepted papers, and ICML 2026 arXiv comments/download pages/author/project pages.
 
 ## Watch List
 
