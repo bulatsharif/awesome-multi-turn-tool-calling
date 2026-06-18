@@ -24,16 +24,17 @@ Avoid vague summaries such as:
 Good fits include:
 
 - Multi-turn function calling.
-- Stateful tool-use evaluation.
 - Agent RL or DPO for tool-use behavior.
 - Tool-use datasets, simulators, or executable environments.
-- Benchmarks with API calls, code execution, browser actions, mobile actions, memory, or mutating state.
+- Training datasets with API calls, code execution, browser actions, mobile actions, memory, or mutating state.
+- Rollout or environment infrastructure designed for training agents.
 
 Lower-priority fits:
 
 - Single-turn function calling with no agentic or training angle.
 - General chatbot multi-turn conversation without tools.
 - Agent framework blog posts without a paper, dataset, or reproducible artifact.
+- Evaluation-only benchmarks or leaderboards without a training method or training dataset.
 
 ## Link Policy
 
