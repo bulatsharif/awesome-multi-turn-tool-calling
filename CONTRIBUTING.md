@@ -6,7 +6,7 @@ Thanks for improving this list.
 
 Add a row to the main table in `README.md` with:
 
-- Year.
+- Date (`YYYY-MM`).
 - Paper title linked to a primary source.
 - Main idea / what they did.
 - Code / dataset availability.
@@ -26,6 +26,8 @@ Good fits include:
 - Multi-turn function calling.
 - Agent RL or DPO for tool-use behavior.
 - Tool-use datasets, simulators, or executable environments.
+- Agentic environment modeling, synthesis, validation, and co-evolution methods.
+- Search-agent worlds with reproducible corpora, search tools, evidence state, task generators, or verifiers.
 - Training datasets with API calls, code execution, browser actions, mobile actions, memory, or mutating state.
 - Rollout or environment infrastructure designed for training agents.
 
@@ -34,7 +36,7 @@ Lower-priority fits:
 - Single-turn function calling with no agentic or training angle.
 - General chatbot multi-turn conversation without tools.
 - Agent framework blog posts without a paper, dataset, or reproducible artifact.
-- Evaluation-only benchmarks or leaderboards without a training method or training dataset.
+- Evaluation-only benchmarks or leaderboards that do not expose reusable environment design requirements.
 
 ## Link Policy
 
