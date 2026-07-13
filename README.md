@@ -1,24 +1,62 @@
 # Awesome Multi-Turn Tool-Calling Agent Training
 
-Curated research on training multi-turn function-calling and tool-using LLM agents.
+Curated research on training multi-turn function-calling and tool-using LLM agents, with a focused guide to agentic and search-agent environments.
 
-Training-focused only: no pure evaluation benchmarks, leaderboards, or prompting-only agent papers.
+Training- and environment-building-focused: pure evaluation work is included only when it exposes reusable environment design requirements.
 
-Last updated: 2026-06-19.
+Last updated: 2026-07-13.
+
+## Environment Builder's Shortlist
+
+A useful agent environment has explicit state, executable actions, reproducible observations, reset and isolation semantics, solvable tasks, and verifiable outcomes. These tables map each build concern to the strongest starting points in the literature.
+
+### General Agentic Environments
+
+| Build concern | What to implement | Strong starting points |
+| --- | --- | --- |
+| Contract and lifecycle | Define typed actions or tool schemas, observations, mutable state, termination, reset or snapshot behavior, and audit metadata before generating tasks. | [Agentic Environment Engineering survey](https://arxiv.org/abs/2606.12191); [GEM](https://arxiv.org/abs/2510.01051); [Gym-Anything](https://arxiv.org/abs/2604.06126). |
+| Executable backend synthesis | Generate databases, tool implementations, schemas, and tests together; reject environments that fail procedural tests or state-transition checks. | [ScaleEnv](https://arxiv.org/abs/2602.06820); [EnvScaler](https://arxiv.org/abs/2601.05808); [EnvFactory](https://arxiv.org/abs/2605.18703). |
+| Realism and grounding | Mine real tool ecosystems, documentation, data, or software setups; preserve provenance and independently audit generated environments. | [Agent-World](https://arxiv.org/abs/2604.18292); [Gym-Anything](https://arxiv.org/abs/2604.06126); [CUA-Gym](https://arxiv.org/abs/2605.25624). |
+| Solvable task generation | Produce tasks from tool-dependency graphs or executable teacher programs, add distractors, scale difficulty, and verify at least one valid solution. | [ScaleEnv](https://arxiv.org/abs/2602.06820); [EnvFactory](https://arxiv.org/abs/2605.18703); [FORT-Searcher](https://arxiv.org/abs/2606.12087). |
+| Stateful simulation | Combine rule-based action validation with schema-conforming responses and explicit state updates; use neural simulation only with fidelity checks against executable anchors. | [Gecko](https://arxiv.org/abs/2602.19218); [Qwen-AgentWorld](https://arxiv.org/abs/2606.24597); [StateGen](https://arxiv.org/abs/2606.16307). |
+| Verifiers and rewards | Prefer deterministic state or constraint checks; add checklist, rubric, or process rewards only where outcomes cannot be fully executed. | [CoVe](https://arxiv.org/abs/2603.01940); [CM2](https://arxiv.org/abs/2602.12268); [DR Tulu](https://arxiv.org/abs/2511.19399). |
+| Rollout operations | Isolate runs, make reset idempotent, support concurrent execution, record step-level traces, and decouple environment workers from policy training. | [GEM](https://arxiv.org/abs/2510.01051); [ProRL Agent](https://arxiv.org/abs/2603.18815); [Polar](https://arxiv.org/abs/2605.24220); [Claw-R1](https://arxiv.org/abs/2606.09138). |
+| Co-evolution and validation | Diagnose failure clusters, generate targeted tasks near the policy boundary, and hold out domains to test reliability, shortcut resistance, and transfer. | [RODS](https://arxiv.org/abs/2606.19047); [Agent-World](https://arxiv.org/abs/2604.18292); [AgentGym2](https://arxiv.org/abs/2607.05174). |
+
+### Search-Agent Environments
+
+| Build concern | What to implement | Strong starting points |
+| --- | --- | --- |
+| Reproducible search world | Pin a corpus and index, make search and page-reading deterministic, and retain document and passage provenance. | [DeepSearch-World](https://arxiv.org/abs/2607.07820); [SearchGym](https://arxiv.org/abs/2601.14615); [SearchEyes](https://arxiv.org/abs/2607.05943). |
+| Verifiable task generator | Create multi-hop tasks from graph paths or evidence bundles, retain hop-level anchors, and test that answers cannot be reached through cheaper shortcuts. | [DeepSearch-World](https://arxiv.org/abs/2607.07820); [SearchEyes](https://arxiv.org/abs/2607.05943); [FORT-Searcher](https://arxiv.org/abs/2606.12087). |
+| Search tool contract | Expose a small, stable API such as `search`, `open`, `find`, and `cite`; define pagination, budgets, empty results, timeouts, and malformed-page behavior. | [Search-R1](https://arxiv.org/abs/2503.09516); [SearchGym](https://arxiv.org/abs/2601.14615); [OpenWebRL](https://arxiv.org/abs/2606.02031). |
+| Environment-owned evidence state | Keep candidate documents, selected evidence, claim links, verification records, deduplication, and context rendering in the harness instead of the policy transcript. | [Harness-1](https://arxiv.org/abs/2606.02373). |
+| Rewards and stopping | Combine answer correctness with citation or provenance checks, evidence progress, redundancy or cost penalties, and explicit stop quality. | [SearchEyes](https://arxiv.org/abs/2607.05943); [IGPO](https://arxiv.org/abs/2510.14967); [CaRR](https://arxiv.org/abs/2601.06021); [DR Tulu](https://arxiv.org/abs/2511.19399). |
+| Sim-to-real checks | Train repeatably against a fixed world, then evaluate across live search providers, changed corpora, unseen domains, and retrieval failures. | [SearchGym](https://arxiv.org/abs/2601.14615); [OpenWebRL](https://arxiv.org/abs/2606.02031). |
+| Environment adaptation | Improve the searchable environment itself—catalogs, indices, and navigation structure—from agent failures, while keeping the policy frozen for controlled measurement. | [Libra](https://arxiv.org/abs/2607.00016). |
 
 ## Papers
 
 | Date | Work | Main idea / what they did | Code / dataset / model |
 | --- | --- | --- | --- |
+| 2026-07 | [DeepSearch-World: Self-Distillation for Deep Search Agents in a Verifiable Environment](https://arxiv.org/abs/2607.07820) | Builds a deterministic search-and-page-reading world with 420K multi-hop QA tasks from entity-level random walks, then iterates trajectory generation, filtering, data mixing, and self-distillation. | Environment, tasks, validation set, model, and code announced; links not posted yet. |
+| 2026-07 | [SearchEyes: Towards Frontier Multimodal Deep Search Intelligence via Search World Simulation](https://arxiv.org/abs/2607.05943) | Uses a typed knowledge graph as the shared substrate for multimodal task synthesis, a reproducible search world, and hop-level reward anchors, avoiding separate and inconsistent data, environment, and reward pipelines. | Not found. |
+| 2026-07 | [AgentGym2: Benchmarking Large Language Model Agents in De-Idealized Real-World Environments](https://arxiv.org/abs/2607.05174) | Exposes reusable environment-design requirements often omitted by idealized gyms: end-to-end procedures, tool discovery, unseen tool composition, noise, ambiguity, and proactive exploration. | Not found. |
+| 2026-07 | [Libra: Training the Environment for Agentic Information Retrieval](https://arxiv.org/abs/2607.00016) | Optimizes the searchable environment rather than the policy: a Prompter generates queries, a frozen Solver navigates mutable repository catalogs, and a Healer rewrites those catalogs from localization failures. | Code: [salesforce-misc/Libra](https://github.com/salesforce-misc/Libra); Dataset: [Salesforce/Libra](https://huggingface.co/datasets/Salesforce/Libra). |
+| 2026-06 | [Qwen-AgentWorld: Language World Models for General Agents](https://arxiv.org/abs/2606.24597) | Trains language world models on 10M+ environment interactions with CPT, next-state-prediction SFT, and fidelity-focused RL, then uses them as controllable simulators for agentic RL across seven domains. | Code: [QwenLM/Qwen-AgentWorld](https://github.com/QwenLM/Qwen-AgentWorld). |
 | 2026-06 | [RODS: Reward-Driven Online Data Synthesis for Multi-Turn Tool-Use Agents](https://arxiv.org/abs/2606.19047) | Closes the loop between GRPO training and data generation: uses rollout reward variance to find capability-boundary tasks, synthesizes structurally matched multi-turn variants, and maintains a dynamic replay buffer. | Not found. |
 | 2026-06 | [EnvRL: Learn from Environment Dynamics in Agentic Reinforcement Learning](https://arxiv.org/abs/2606.17680) | Adds state-prediction and inverse-dynamics auxiliary objectives to agentic RL so long-horizon agents learn environment transition structure from their own rollouts. | Code listed in paper: [zt-wang19/EnvRL](https://github.com/zt-wang19/EnvRL); repository had no refs during this pass. |
 | 2026-06 | [PACT: Privileged Trace Co-Training for Multi-Turn Tool-Use Agents](https://arxiv.org/abs/2606.16215) | Uses expert traces only during optimization, not rollout-time prompting; combines trace-conditioned RL, component-aware SFT, and prompt-only anchoring for multi-turn tool-use learning. | Project: [pact-project-page](https://zhenbangdu.github.io/pact-project-page); code not found. |
 | 2026-06 | [State-Grounded Multi-Agent Synthetic Data Generation for Tool-Augmented LLMs](https://arxiv.org/abs/2606.16307) | Introduces StateGen, a four-role synthetic data platform with user simulator, agent, state-grounded tool simulator, and judge; a structured state manager enforces backend-grounded tool responses across turns. | Not found. |
 | 2026-06 | [CacheRL: Multi-Turn Tool-Calling Agents via Cached Rollouts and Hybrid Reward](https://arxiv.org/abs/2606.14179) | Trains small tool-calling agents with hybrid thinking trajectories, cached execution rollouts, token-level masking, and cache-tier-aware rewards to reduce live tool execution cost. | Not found. |
 | 2026-06 | [APPO: Agentic Procedural Policy Optimization](https://arxiv.org/abs/2606.12384) | Moves exploration and credit assignment from coarse tool-call boundaries to fine-grained procedural decision points, using branching scores and procedure-level advantage scaling. | Code: [AMAP-ML/APPO](https://github.com/AMAP-ML/APPO). |
+| 2026-06 | [Agentic Environment Engineering for Large Language Models: A Survey of Environment Modeling, Synthesis, Evaluation, and Application](https://arxiv.org/abs/2606.12191) | Organizes environment engineering as a lifecycle covering modeling, symbolic or neural synthesis, evaluation, application, and agent-environment co-evolution across domains. | Not found. |
+| 2026-06 | [FORT-Searcher: Synthesizing Shortcut-Resistant Search Tasks for Training Deep Search Agents](https://arxiv.org/abs/2606.12087) | Generates verifiable search tasks while controlling evidence co-coverage, overly selective clues, exposed constants, and prior-knowledge shortcuts; validates realized difficulty from search trajectories. | Code/resources: [RUCAIBox/FORT-Searcher](https://github.com/RUCAIBox/FORT-Searcher). |
 | 2026-06 | [TRACE: A Unified Rollout Budget Allocation Framework for Efficient Agentic Reinforcement Learning](https://arxiv.org/abs/2606.11119) | Allocates rollout budget to prompt roots and intermediate turn prefixes that are likely to produce mixed terminal rewards, increasing reward contrast for multi-turn agentic RL. | Not found. |
 | 2026-06 | [Claw-R1: A Step-Level Data Middleware System for Agentic Reinforcement Learning](https://arxiv.org/abs/2606.09138) | Treats agent interaction traces as managed step-level training assets, connecting heterogeneous agent runtimes to RL backends through a gateway server and data pool. | Code: [AgentR1/Claw-R1](https://github.com/AgentR1/Claw-R1). |
 | 2026-06 | [Exploring Agentic Tool-Calling Decisions via Uncertainty-Aligned Reinforcement Learning](https://arxiv.org/abs/2606.06976) | Introduces TRUST, adding uncertainty-aware reward terms and key-turn annotations so RL improves tool-call decisions without collapsing uncertainty separation. | Code listed in paper but repository was not reachable during this pass. |
+| 2026-06 | [Harness-1: Reinforcement Learning for Search Agents with State-Externalizing Harnesses](https://arxiv.org/abs/2606.02373) | Moves bookkeeping into a stateful search harness—candidate pool, curated evidence, verification records, deduplication, and budget-aware context—so RL can focus on semantic search decisions. | Code: [pat-jj/harness-1](https://github.com/pat-jj/harness-1); Model: [pat-jj/harness-1](https://huggingface.co/pat-jj/harness-1). |
+| 2026-06 | [OpenWebRL: Demystifying Online Multi-turn Reinforcement Learning for Visual Web Agents](https://arxiv.org/abs/2606.02031) | Provides a complete live-web training environment: scalable browser workers, supervised initialization, multimodal context management, trajectory-level success judging, and multi-turn policy optimization. | Code: [OpenWebRL/OpenWebRL](https://github.com/OpenWebRL/OpenWebRL); Project: [openwebrl.github.io](https://openwebrl.github.io). |
 | 2026-06 | [On Effectiveness and Efficiency of Agentic Tool-calling and RL Training](https://arxiv.org/abs/2606.00135) | ICML 2026 paper that studies efficient RL for tool-calling agents, identifying wasted rollouts/updates and adding training-speed techniques without degrading performance. | Not found. |
 | 2026-05 | [Efficient Agentic Reinforcement Learning with On-Policy Intrinsic Knowledge Boundary Enhancement](https://arxiv.org/abs/2605.26952) | Proposes AKBE, comparing with-tool and no-tool rollouts during training to learn when tools are necessary and reduce redundant tool calls. | Code: [CuSO4-Chen/AKBE](https://github.com/CuSO4-Chen/AKBE). |
 | 2026-05 | [CUA-Gym: Scaling Verifiable Training Environments and Tasks for Computer-Use Agents](https://arxiv.org/abs/2605.25624) | Co-generates task instructions, executable states, and reward functions for computer-use RLVR, producing verified training tuples across mock web applications. | Code: [xlang-ai/CUA-Gym](https://github.com/xlang-ai/CUA-Gym); Project: [cua-gym.xlang.ai](https://cua-gym.xlang.ai). |
@@ -29,9 +67,11 @@ Last updated: 2026-06-19.
 | 2026-05 | [A^2TGPO: Agentic Turn-Group Policy Optimization with Adaptive Turn-level Clipping](https://arxiv.org/abs/2605.06200) | Normalizes intrinsic information gain by turn groups, rescales accumulated advantages, and adapts clipping ranges for informative turns in multi-turn agentic RL. | Code: [CuSO4-Chen/A-TGPO](https://github.com/CuSO4-Chen/A-TGPO). |
 | 2026-05 | [Selective Rollout: Mid-Trajectory Termination for Multi-Sample Agent RL](https://arxiv.org/abs/2605.05802) | Stops GRPO rollout groups early when partial action prefixes predict zero reward variance, reducing wasted multi-turn rollout compute. | Not found. |
 | 2026-05 | [T^2PO: Uncertainty-Guided Exploration Control for Stable Multi-Turn Agentic Reinforcement Learning](https://arxiv.org/abs/2605.02178) | ICML 2026 Spotlight paper that controls token- and turn-level exploration with uncertainty signals to reduce hesitation and stabilize multi-turn agentic RL. | Code: [WillDreamer/T2PO](https://github.com/WillDreamer/T2PO). |
-| 2026-04 | [Multi-Turn Reinforcement Learning for Tool-Calling Agents with Iterative Reward Calibration](https://arxiv.org/abs/2604.02869) | Applies MT-GRPO plus GTPO to customer-service tool calling; calibrates per-turn rewards from rollout discriminativeness so dense rewards align with useful advantages. | Paper says code, analysis, and recipes are released; link not found. |
 | 2026-04 | [StepPO: Step-Aligned Policy Optimization for Agentic Reinforcement Learning](https://arxiv.org/abs/2604.18401) | Reformulates agentic RL around complete interaction steps instead of tokens, adding step-native trajectory representation and step-level credit assignment. | Code: [AgentR1/StepPO](https://github.com/AgentR1/StepPO); Project: [StepPO](https://agentr1.github.io/steppo/). |
+| 2026-04 | [Agent-World: Scaling Real-World Environment Synthesis for Evolving General Agent Intelligence](https://arxiv.org/abs/2604.18292) | Mines real MCP servers, tool documentation, and product requirements; builds executable tools and databases; synthesizes graph- and program-grounded tasks; then targets new tasks from policy failures. | Project: [Agent-World](https://agent-tars-world.github.io/-/); code not found. |
 | 2026-04 | [UniToolCall: Unifying Tool-Use Representation, Data, and Evaluation for LLM Agents](https://arxiv.org/abs/2604.11557) | Builds a 22K+ tool pool and 390K+ hybrid training corpus with structured single/multi-hop, single/multi-turn, serial, parallel, and anchor-linked trajectories. | Code: [EIT-NLP/UniToolCall](https://github.com/EIT-NLP/UniToolCall). |
+| 2026-04 | [Gym-Anything: Turn any Software into an Agent Environment](https://arxiv.org/abs/2604.06126) | Converts real software into resettable computer-use environments by having a coding agent produce setups and evidence while an independent audit agent checks a quality rubric. | Code/data: [cmu-l3/gym-anything](https://github.com/cmu-l3/gym-anything); Project: [Gym-Anything](https://cmu-l3.github.io/gym-anything/). |
+| 2026-04 | [Multi-Turn Reinforcement Learning for Tool-Calling Agents with Iterative Reward Calibration](https://arxiv.org/abs/2604.02869) | Applies MT-GRPO plus GTPO to customer-service tool calling; calibrates per-turn rewards from rollout discriminativeness so dense rewards align with useful advantages. | Paper says code, analysis, and recipes are released; link not found. |
 | 2026-03 | [Training LLMs for Multi-Step Tool Orchestration with Constrained Data Synthesis and Graduated Rewards](https://arxiv.org/abs/2603.24709) | Builds a deterministic cache-backed API environment from real responses and trains with graduated rewards for call validity, argument correctness, and dependency-respecting orchestration. | Code: [horizon-rl/ToolOrchestrationReward](https://github.com/horizon-rl/ToolOrchestrationReward). |
 | 2026-03 | [ProRL Agent: Rollout-as-a-Service for RL Training of Multi-Turn LLM Agents](https://arxiv.org/abs/2603.18815) | Decouples agent rollouts from the RL trainer behind an HTTP service, with sandboxed multi-turn environments for software engineering, math, STEM, and coding tasks. | Code: [NVIDIA-NeMo/ProRL-Agent-Server](https://github.com/NVIDIA-NeMo/ProRL-Agent-Server). |
 | 2026-03 | [SLEA-RL: Step-Level Experience Augmented Reinforcement Learning for Multi-Turn Agentic Training](https://arxiv.org/abs/2603.18079) | Retrieves successful and failed experiences at every decision step, using observation clustering, a self-evolving experience library, and step-level credit assignment. | Not found. |
@@ -41,12 +81,16 @@ Last updated: 2026-06-19.
 | 2026-03 | [TopoCurate: Modeling Interaction Topology for Tool-Use Agent Training](https://arxiv.org/abs/2603.01714) | Converts multi-trial rollouts into semantic quotient topologies, then selects reflective SFT trajectories and structurally informative RL tasks. | Paper says code/data will be released; not found. |
 | 2026-03 | [InfoPO: Information-Driven Policy Optimization for User-Centric Agents](https://arxiv.org/abs/2603.00656) | Adds dense information-importance rewards for interactive agents, fusing them with task outcomes to improve clarification, collaboration, and tool-augmented decisions. | Code: [kfq20/InfoPO](https://github.com/kfq20/InfoPO). |
 | 2026-02 | [Tool-R0: Self-Evolving LLM Agents for Tool-Learning from Zero Data](https://arxiv.org/abs/2602.21320) | Starts from zero tool-use data and bootstraps tool learning through self-evolving environment interaction, teacher-free trajectory collection, and RL. | Code: [emrecanacikgoz/Tool-R0](https://github.com/emrecanacikgoz/Tool-R0); Models: [Tool-R0 collection](https://huggingface.co/collections/emrecanacikgoz/tool-r0). |
+| 2026-02 | [Gecko: A Simulation Environment with Stateful Feedback for Refining Agent Tool Calls](https://arxiv.org/abs/2602.19218) | ICML 2026 paper that simulates tool responses with rule-based validation, schema-conforming response synthesis, explicit task-state updates, and completion assessment before real execution. | Not found. |
 | 2026-02 | [CM2: Reinforcement Learning with Checklist Rewards for Multi-Turn and Multi-Step Agentic Tool Use](https://arxiv.org/abs/2602.12268) | Replaces hard-to-verify outcome rewards with evidence-grounded checklist rewards for RL over multi-turn, multi-step tool-use behavior. | Code: [namezhenzhang/CM2-RLCR-Tool-Agent](https://github.com/namezhenzhang/CM2-RLCR-Tool-Agent). |
 | 2026-02 | [Agent World Model: Infinity Synthetic Environments for Agentic Reinforcement Learning](https://arxiv.org/abs/2602.10090) | Synthesizes executable MCP-style environments with tools, databases, and tasks, then uses them for large-scale multi-turn tool-use RL. | Code: [Snowflake-Labs/agent-world-model](https://github.com/Snowflake-Labs/agent-world-model); Dataset: [Snowflake/AgentWorldModel-1K](https://huggingface.co/datasets/Snowflake/AgentWorldModel-1K). |
+| 2026-02 | [ScaleEnv: Scaling Environment Synthesis from Scratch for Generalist Interactive Tool-Use Agent Training](https://arxiv.org/abs/2602.06820) | ICML 2026 paper that generates tool and database code, validates it with procedural tests, builds dependency graphs, and creates solvable tasks by executable action verification. | Not found. |
 | 2026-02 | [Reasoning and Tool-use Compete in Agentic RL: From Quantifying Interference to Disentangled Tuning](https://arxiv.org/abs/2602.00994) | Studies interference between reasoning and tool use during agentic RL, then proposes disentangled tuning to preserve both capabilities. | Code: [sheriyuo/DART](https://github.com/sheriyuo/DART). |
 | 2026-01 | [From Self-Evolving Synthetic Data to Verifiable-Reward RL: Post-Training Multi-turn Interactive Tool-Using Agents](https://arxiv.org/abs/2601.22607) | Combines self-evolving synthetic multi-turn data with verifiable-reward RL for interactive tool-using agents. | Dataset: [inclusionAI/AReaL-tau2-data](https://huggingface.co/datasets/inclusionAI/AReaL-tau2-data); Model: [inclusionAI/AReaL-SEA-235B-A22B](https://huggingface.co/inclusionAI/AReaL-SEA-235B-A22B). |
 | 2026-01 | [Mock Worlds, Real Skills: Building Small Agentic Language Models with Synthetic Tasks, Simulated Environments, and Rubric-Based Rewards](https://arxiv.org/abs/2601.22511) | Builds small agentic language models using synthetic tasks, simulated environments, and rubric-based reward design. | Not found. |
+| 2026-01 | [SearchGym: Bootstrapping Real-World Search Agents via Cost-Effective and High-Fidelity Environment Simulation](https://arxiv.org/abs/2601.14615) | Constructs an aligned knowledge graph, document corpus, and provably solvable tasks to avoid noisy rewards from live APIs or mismatched static snapshots, then uses a curriculum for sim-to-real transfer. | Code: [JIA-Lab-research/SearchGym](https://github.com/JIA-Lab-research/SearchGym). |
 | 2026-01 | [Teaching LLMs to Learn Tool Trialing and Execution through Environment Interaction](https://arxiv.org/abs/2601.12762) | ToolMaster trains agents to actively trial tools and self-correct through environment interaction, first with teacher-generated trial trajectories and then RL. | Code/data: [NEUIR/ToolMaster](https://github.com/NEUIR/ToolMaster). |
+| 2026-01 | [EnvScaler: Scaling Tool-Interactive Environments for LLM Agent via Programmatic Synthesis](https://arxiv.org/abs/2601.05808) | Mines topics and logic to build environment skeletons, then generates task scenarios with rule-based trajectory validators, yielding 191 environments and roughly 7K multi-tool scenarios. | Code/data: [RUC-NLPIR/EnvScaler](https://github.com/RUC-NLPIR/EnvScaler). |
 | 2026-01 | [AT^2PO: Agentic Turn-based Policy Optimization via Tree Search](https://arxiv.org/abs/2601.04767) | Uses turn-level tree search, entropy-guided expansion, turn-wise credit assignment, and a turn-level policy objective for multi-turn agentic RL. | Code: [zzfoutofspace/ATPO](https://github.com/zzfoutofspace/ATPO). |
 | 2026-01 | [Tree Search for LLM Agent Reinforcement Learning](https://openreview.net/forum?id=ZpQwAFhU13) | ICLR 2026 Poster introducing Tree-GRPO, where each tree node is a full agent interaction step and shared prefixes yield process-like supervision from outcome rewards. | Not found. |
 | 2026-01 | [Don't Just Fine-tune the Agent, Tune the Environment](https://openreview.net/forum?id=nzodtGccEM) | ICLR 2026 Poster introducing Environment Tuning, combining curriculum, environment augmentation, corrective feedback, and progress rewards for data-efficient multi-turn tool-use learning. | Not found. |
@@ -63,6 +107,7 @@ Last updated: 2026-06-19.
 | 2025-12 | [Small Language Models for Efficient Agentic Tool Calling: Outperforming Large Models with Targeted Fine-tuning](https://arxiv.org/abs/2512.15943) | Fine-tunes small models on targeted agentic tool-calling data to show compact models can match or exceed larger general models for tool-use workflows. | Not found. |
 | 2025-12 | [SIT-Graph: State Integrated Tool Graph for Multi-Turn Agents](https://arxiv.org/abs/2512.07287) | Builds state-integrated tool graphs from past trajectories so agents can adaptively reuse tool-use experience in partially overlapping multi-turn situations. | Not found. |
 | 2025-11 | [LongVT: Incentivizing "Thinking with Long Videos" via Native Tool Calling](https://arxiv.org/abs/2511.20785) | Trains long-video agents with native crop/tool calls through tool-integrated cold-start SFT, agentic RL, and reinforcement fine-tuning over VideoSIAH data. | Code: [EvolvingLMMs-Lab/LongVT](https://github.com/EvolvingLMMs-Lab/LongVT); Project: [LongVT](https://evolvinglmms-lab.github.io/LongVT/). |
+| 2025-11 | [DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research](https://arxiv.org/abs/2511.19399) | ICML 2026 paper that trains long-form search agents with rubrics grounded in retrieved evidence and continuously refreshed from contrasting on-policy responses. | Code/data/models: [rlresearch/dr-tulu](https://github.com/rlresearch/dr-tulu); Project: [dr-tulu.org](https://dr-tulu.org). |
 | 2025-11 | [Agent-R1: Training Powerful LLM Agents with End-to-End Reinforcement Learning](https://arxiv.org/abs/2511.14460) | Provides a modular, step-native agentic RL framework where the model observes an environment, acts through tools, receives feedback, and continues over multi-step trajectories. | Code: [AgentR1/Agent-R1](https://github.com/AgentR1/Agent-R1). |
 | 2025-11 | [SkyRL-Agent: Efficient RL Training for Multi-turn LLM Agent](https://arxiv.org/abs/2511.16108) | Introduces an efficient asynchronous training stack for long-horizon agents; trains SA-SWE-32B from Qwen3-32B purely with RL using a tool-enhanced software-engineering recipe. | Code: [novasky-ai/skyrl](https://github.com/novasky-ai/skyrl). |
 | 2025-11 | [LoopTool: Closing the Data-Training Loop for Robust LLM Tool Calls](https://arxiv.org/abs/2511.09148) | Iteratively synthesizes tool-call data, trains a model, mines its failures, and evolves the dataset/model loop so an 8B model can surpass its larger data generator on tool-call tasks. | Code: [Rednote-ExperienceAI-Lab/LoopTool](https://github.com/Rednote-ExperienceAI-Lab/LoopTool). |
@@ -102,9 +147,9 @@ Last updated: 2026-06-19.
 
 ## Notes
 
-Scope: papers and resources useful for training multi-turn tool-calling agents, including RL, DPO, SFT, distillation, synthetic data generation, rollout infrastructure, and training datasets.
+Scope: papers and resources useful for training multi-turn tool-calling agents and building their environments, including RL, DPO, SFT, distillation, environment and task synthesis, simulators, verifiers, rollout infrastructure, and training datasets.
 
-Out of scope: pure evaluation benchmarks, leaderboards, safety-only benchmarks, prompting-only agent papers, and agent frameworks without training data, environments, or algorithms.
+Out of scope: leaderboards, safety-only benchmarks, prompting-only agent papers, and frameworks without reusable training, environment, data, or verification contributions. Evaluation work is included only when it reveals concrete environment design requirements.
 
 Availability labels:
 
@@ -114,18 +159,18 @@ Availability labels:
 - `Project`: official project page exists, but the release may be partial.
 - `Not found`: no public artifact was found during this pass.
 
-Search coverage for the 2026-06-19 refresh: arXiv keyword/API search, Hugging Face Papers, ICLR 2026 OpenReview accepted papers, and ICML 2026 arXiv comments/download pages/author/project pages.
+Search coverage for the 2026-07-13 refresh: arXiv API and primary paper pages, Hugging Face Papers/API, the official ICML 2026 paper downloads index and proceedings manuscripts, author/project pages, and recent agent-RL, search-agent, deep-research, and harness-engineering repositories.
 
 ## Watch List
 
-Useful training directions to track next:
+Useful environment and training directions to track next:
 
 - Online data generation loops that adapt to the current policy's failure boundary.
-- Turn-level credit assignment for long-horizon tool calls.
-- State-grounded synthetic tool simulators that prevent hallucinated tool results during data generation.
-- Rollout infrastructure that separates environment execution from GPU-heavy RL optimization.
-- Cold-start data recipes for moving from SFT to RL without overfitting to synthetic traces.
-- Transfer from one tool family to another: customer support, code, web, search, MCP servers, desktop, mobile, and enterprise APIs.
+- Explicit environment contracts for state, reset, snapshots, termination, provenance, and auditability.
+- Shortcut-resistant task synthesis with executable solutions and held-out-domain validation.
+- Hybrid symbolic/neural simulators with measurable transition and reward fidelity.
+- Search harnesses that externalize evidence state, citation tracking, deduplication, and context budgets.
+- Sim-to-real transfer across fixed corpora, live search providers, noisy tools, and changing data.
 
 ## Contributing
 
@@ -134,7 +179,7 @@ Please open an issue or pull request with:
 - Paper title and link.
 - One-sentence reason it belongs here.
 - Code, dataset, model, or project links if available.
-- A short summary of what the paper actually did for training.
+- A short summary of what the paper actually did for training or environment construction.
 
 Prefer primary links: arXiv, ACL Anthology, OpenReview, PMLR, official project pages, official GitHub repositories, and official Hugging Face datasets/models.
 
@@ -143,3 +188,8 @@ Prefer primary links: arXiv, ACL Anthology, OpenReview, PMLR, official project p
 - [Awesome Multi-Turn LLMs](https://github.com/yubol-bobo/Awesome-Multi-Turn-LLMs)
 - [Awesome Function Callings](https://github.com/Applied-Machine-Learning-Lab/Awesome-Function-Callings)
 - [Awesome Agent Reinforcement Learning](https://github.com/0russwest0/Awesome-Agent-RL)
+- [Awesome Search Agent Papers](https://github.com/YunjiaXi/Awesome-Search-Agent-Papers)
+- [Awesome RL-based Agentic Search Papers](https://github.com/ventr1c/Awesome-RL-based-Agentic-Search-Papers)
+- [Awesome Deep Research](https://github.com/DavidZWZ/Awesome-Deep-Research)
+- [AgentsMeetRL](https://github.com/thinkwee/AgentsMeetRL)
+- [Awesome Agent Harness](https://github.com/RUCAIBox/awesome-agent-harness)
